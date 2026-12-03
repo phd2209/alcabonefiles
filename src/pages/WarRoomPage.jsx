@@ -590,7 +590,8 @@ function ScoringSheet({ weights, caps, onClose }) {
 function Movement({ w }) {
   const lw = w.lastWeek;
   if (!lw) return null;
-  const rankMove = lw.rank != null && lw.rank !== w.rank ? lw.rank - w.rank : 0;
+  // lastWeek.rank is the Most Wanted rank; On the Move (w.shown) has no last-week rank to compare.
+  const rankMove = !w.shown && lw.rank != null && lw.rank !== w.rank ? lw.rank - w.rank : 0;
   const outfitMoved = lw.outfit !== w.outfit;
   if (!rankMove && !outfitMoved) return null;
   const parts = [];
